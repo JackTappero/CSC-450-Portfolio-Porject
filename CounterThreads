@@ -1,0 +1,45 @@
+// CounterThreads.java
+class CountUp implements Runnable {
+    @Override
+    public void run() {
+        for (int i = 0; i <= 20; i++) {
+            System.out.println("Counting Up: " + i);
+            try {
+                Thread.sleep(200); // small delay for readability
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+class CountDown implements Runnable {
+    @Override
+    public void run() {
+        for (int i = 20; i >= 0; i--) {
+            System.out.println("Counting Down: " + i);
+            try {
+                Thread.sleep(200);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+public class CounterThreads {
+    public static void main(String[] args) {
+        Thread thread1 = new Thread(new CountUp());
+        Thread thread2 = new Thread(new CountDown());
+
+        thread1.start();
+
+        try {
+            thread1.join(); // ensures thread2 waits until thread1 finishes
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        thread2.start();
+    }
+}
